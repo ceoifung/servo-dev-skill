@@ -1,0 +1,28 @@
+{
+  "protocol": "command",
+  "id": "xr-demo-cmd",
+  "name": "XR-Demo-Cmd",
+  "description": "示例命令号舵机。",
+  "version": "1.0.0",
+  "setCenter": false,
+  "baudrates": [9600, 115200, 500000, 1000000],
+  "defaultBaud": 500000,
+  "scan": { "from": 0, "to": 253 },
+  "broadcastId": 254,
+  "superId": 253,
+  "motion": { "min": -1350, "max": 1350, "center": 0, "speed": 1000 },
+  "rows": [
+    { "id": "id", "name": "ID", "access": "rw" },
+    { "id": "baud", "name": "波特率", "access": "rw", "unit": "bps" },
+    { "id": "position", "name": "当前位置", "access": "r", "unit": "°", "role": "position", "chart": true }
+  ],
+  "reads": [
+    { "what": "id", "command": 16 },
+    { "what": "baud", "command": 17 },
+    { "what": "position", "command": 86 }
+  ],
+  "writes": {
+    "id": { "command": 16, "pack": "u16", "save": true },
+    "baud": { "command": 17, "pack": "baud", "save": true }
+  }
+}

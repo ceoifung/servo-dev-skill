@@ -1,0 +1,10 @@
+{
+  "name": "servo-dev-skill",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "generate": "node scripts/generate.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "protocol": "memory",
+  "id": "xr-demo-mem",
+  "name": "XR-Demo-Mem",
+  "description": "示例内存表舵机。",
+  "version": "1.0.0",
+  "baudrates": [115200, 1000000],
+  "defaultBaud": 1000000,
+  "scan": { "from": 0, "to": 253 },
+  "broadcastId": 254,
+  "family": "v1",
+  "endian": "little",
+  "txHeader": [255, 255],
+  "rxHeader": [255, 255],
+  "motion": { "min": 0, "max": 4095, "center": 2048, "speed": 1000, "accel": 50 },
+  "torque": { "address": 40, "on": [1], "off": [0] },
+  "eeprom": { "address": 55, "unlock": [0], "lock": [1] },
+  "setId": { "address": 5, "size": 1 },
+  "setBaud": { "address": 6, "size": 1, "encode": "index", "indexBase": 0 },
+  "move": { "address": 42, "fields": [{ "field": "position", "size": 2 }] },
+  "fields": [
+    { "id": "id", "name": "ID", "address": 5, "size": 1, "access": "rw", "role": "id" },
+    { "id": "baud", "name": "波特率", "address": 6, "size": 1, "access": "rw", "role": "baud" },
+    { "id": "position", "name": "当前位置", "address": 56, "size": 2, "access": "r", "role": "position", "chart": true }
+  ]
+}

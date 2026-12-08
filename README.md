@@ -1,0 +1,59 @@
+# servo-dev-skill
+
+给各个 agent 用的舵机扩展技能。同一份仓库只克隆一次，各家 agent 用目录链接指向它。在这里 `git pull` 之后，所有链接都是新版本。
+
+它根据一份回答生成扩展，并在交出之前检查这份扩展能否加载：
+
+- **memory**：内存表。组帧用 [servo_sdk](https://github.com/ceoifung/servo_sdk) 的 `codecs/memory.js`。
+- **command**：命令号，帧头 AB/AC。组帧用 `codecs/command.js`。
+- **custom**：两种都不是时，按「帧头、ID、长度、命令、数据、校验」生成独立脚本。有真实报文时对照字节。
+
+组帧以子模块 `servo_sdk` 为准。子模块指针前进后，运行 `npm run check`，三份示例都要能加载。
+
+## 安装
+
+需要 Node.js 22。克隆本仓库后拉子模块，再把仓库链到各个 agent 的技能目录。
+
+```shell
+git clone --recurse-submodules https://github.com/ceoifung/servo-dev-skill.git
+cd servo-dev-skill
+```
+
+Windows：
+
+```shell
+powershell -ExecutionPolicy Bypass -File scripts/install.ps1
+```
+
+macOS 和 Linux：
+
+```shell
+sh scripts/install.sh
+```
+
+链接目标：
+
+| Agent | 目录 |
+| --- | --- |
+| Cursor | `~/.cursor/skills/servo-dev-skill` |
+| Claude Code | `~/.claude/skills/servo-dev-skill` |
+| Codex | `~/.codex/skills/servo-dev-skill` |
+| 通用 agents | `~/.agents/skills/servo-dev-skill` |
+
+这些目录里出现的是链接，不是拷贝。已经有同名的真实目录时，安装脚本会跳过，避免盖掉别的文件。
+
+## 生成并验证
+
+```shell
+node scripts/generate.mjs examples/memory.json
+node scripts/verify.mjs out/xr-demo-mem
+npm run check
+```
+
+`npm run check` 会生成内存表、命令号和自定义帧三份示例并逐个加载。
+
+技能怎么问、回答长什么样，见 `SKILL.md`。
+
+## 和两个正式仓库的关系
+
+生成通过后，内存表和命令号的 `spec.js` 与 `i18n/` 进入 [servo_sdk](https://github.com/ceoifung/servo_sdk)，由那边的 `node extensions/build-catalog.mjs` 发布。自定义帧的 `extension.js` 在 [调试终端](https://github.com/ceoifung/xr-servo-application) 里用「导入扩展包」加载。本仓库不发布官方订阅。
