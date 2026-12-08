@@ -5,6 +5,7 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "generate": "node scripts/generate.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "pr": "node scripts/open-pr.mjs"
   }
 }

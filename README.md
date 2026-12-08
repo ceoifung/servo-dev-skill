@@ -44,7 +44,9 @@ sh scripts/install.sh
 
 ## 让 AI 生成
 
-安装完成之后，打开 Cursor、Claude Code 或 Codex，说「帮我加一个舵机型号」。AI 会读取这份技能，询问协议、波特率和参数表，生成扩展并检查能否加载。
+安装完成之后，打开 Cursor、Claude Code 或 Codex，说「帮我加一个舵机型号」。AI 会读取这份技能，询问协议、波特率和参数表，生成扩展并检查能否加载。加载通过后，说「帮我提起 Pull Request」。AI 会把 `spec.js` 和词表推到你的 [servo_sdk](https://github.com/ceoifung/servo_sdk) fork，再向官方仓库开 Pull Request。
+
+本仓库里的 `servo_sdk` 子模块只提供组帧，不要在里面改规格。改了也无法合并回官方仓库。
 
 ## 生成并验证
 
@@ -60,4 +62,4 @@ npm run check
 
 ## 和两个正式仓库的关系
 
-生成通过后，内存表和命令号的 `spec.js` 与 `i18n/` 进入 [servo_sdk](https://github.com/ceoifung/servo_sdk)，由那边的 `node extensions/build-catalog.mjs` 发布。自定义帧的 `extension.js` 在 [调试终端](https://github.com/ceoifung/xr-servo-application) 里用「导入扩展包」加载。本仓库不发布官方订阅。
+内存表和命令号在加载验证通过后，由 `node scripts/open-pr.mjs` 向 [servo_sdk](https://github.com/ceoifung/servo_sdk) 开 Pull Request。官方合并后，那边的发布流程生成目录。自定义帧的 `extension.js` 在 [调试终端](https://github.com/ceoifung/xr-servo-application) 里用「导入扩展包」加载，不进 Pull Request。本仓库不发布官方订阅。
