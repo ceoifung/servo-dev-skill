@@ -10,7 +10,7 @@ description: >-
 
 # 舵机扩展生成
 
-只通过本仓库的脚本生成和验证。子模块 `servo_sdk/` 只用来读取组帧，禁止在里面改规格、提交或推送。新型号写到 `out/`。验证通过并且用户同意后，用 `scripts/open-pr.mjs` 向 [ceoifung/servo_sdk](https://github.com/ceoifung/servo_sdk) 发 Pull Request。
+只通过本仓库的脚本生成和验证。生成内存表或命令号扩展时，脚本会拉取 [ceoifung/servo_sdk](https://github.com/ceoifung/servo_sdk) `main` 上的最新组帧，不使用技能仓库里钉住的某一次提交。本地的 `servo_sdk/` 只是这份最新副本，禁止在里面改规格、提交或推送。新型号写到 `out/`。验证通过并且用户同意后，用 `scripts/open-pr.mjs` 向官方仓库发 Pull Request。
 
 ## 步骤
 
@@ -36,7 +36,7 @@ node scripts/open-pr.mjs out/<型号 id>
 
 `custom` 不走 Pull Request。验证通过后，让用户在调试软件里用「导入扩展包」打开生成的 `extension.js`。
 
-子模块还没检出时，先在本仓库执行 `git submodule update --init`。
+生成时如果拉不到 `servo_sdk` 的 `main`，就停下来告诉用户，不要用过期的组帧凑合。
 
 ## 验证通过代表什么
 
@@ -44,7 +44,7 @@ node scripts/open-pr.mjs out/<型号 id>
 
 ## 不要做的事
 
-- 不要在子模块 `servo_sdk/` 里改文件、提交或推送。那里的提交无法作为官方仓库的 Pull Request 合并。
+- 不要在本地 `servo_sdk/` 里改文件、提交或推送。那是官方 `main` 的只读副本，改了也无法合并。
 - 不要把厂商名写进型号分类或文档。
 - 不要把 `catalog.json`、`locales/`、`extension.js` 或 `answers.json` 放进 Pull Request。
 - 不要在没有真实报文时生成对不上「帧头、ID、长度、命令、数据、校验」的自定义帧。

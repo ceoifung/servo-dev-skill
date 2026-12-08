@@ -2,12 +2,14 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { syncSdk } from "./sync-sdk.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const codecs = path.join(root, "servo_sdk", "extensions", "codecs");
 
 export async function generate(answersPath, outDir) {
   const answers = JSON.parse(await readFile(answersPath, "utf8"));
+  if (answers.protocol !== "custom") await syncSdk();
   const dir = outDir || path.join(root, "out", answers.id || "model");
   validateCommon(answers);
   await mkdir(dir, { recursive: true });
@@ -212,7 +214,7 @@ async function codecSource(protocol) {
   try {
     return await readFile(path.join(codecs, name), "utf8");
   } catch {
-    throw new Error(`读不到 ${name}。在仓库根目录执行 git submodule update --init`);
+    throw new Error(`读不到 ${name}。确认能访问 https://github.com/ceoifung/servo_sdk.git 的 main`);
   }
 }
 

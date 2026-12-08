@@ -1,5 +1,5 @@
 // 验证通过后，把 spec.js 和词表送到用户自己的 servo_sdk fork，再向官方仓库开 Pull Request。
-// 不修改本仓库里的 servo_sdk 子模块。那个目录只提供组帧。
+// 不修改本地拉下来的 servo_sdk。那个目录只是官方 main 的组帧副本。
 import { cp, mkdir, readFile, rm, stat } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
